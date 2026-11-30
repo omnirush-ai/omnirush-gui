@@ -67,9 +67,17 @@ Alternatively, run:
 xattr -dr com.apple.quarantine /Applications/omnirush.app
 ```
 
-When asked to use "omnirush.ai Safe Storage", enter your login password and
-choose **Always Allow**. This keychain item only holds the key that encrypts
-your sign-in on this Mac.
+The "omnirush.ai Safe Storage" item in your login keychain holds the key that
+encrypts your sign-in on this Mac. The current app reads it without asking.
+Tell the two keychain dialogs apart by what they say:
+
+- "... wants to use your confidential information stored in "omnirush.ai Safe
+  Storage" in your keychain", with **Always Allow**, **Deny** and **Allow**: an
+  older copy of the app or another program is asking for that key. It also asks
+  for your login password. Click **Deny**, never **Always Allow**, and open the
+  current app from Applications.
+- "... wants to use the "login" keychain", asking only for the keychain
+  password: your login keychain is locked. Entering the password unlocks it.
 
 **Linux.** The `.deb`, `.rpm` and `.pacman` packages install their dependencies. For
 the AppImage or tar.gz, install the GTK runtime first:
